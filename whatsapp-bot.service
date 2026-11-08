@@ -1,0 +1,19 @@
+[Unit]
+Description=WhatsApp Business 24/7 Bot Service
+After=network.target
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/opt/whatsapp-business-oracle-bot
+ExecStart=/usr/bin/node src/index.js
+Restart=always
+RestartSec=5
+EnvironmentFile=/opt/whatsapp-business-oracle-bot/.env
+
+# Security sandbox options
+NoNewPrivileges=true
+ProtectSystem=full
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,40 @@
+services:
+  whatsapp-bot:
+    build: .
+    container_name: whatsapp-bot
+    restart: always
+    env_file:
+      - .env
+    environment:
+      - PORT=3000
+    networks:
+      - bot-network
+    # Expose port locally if running behind an external proxy or directly
+    ports:
+      - "127.0.0.1:3000:3000"
+
+  caddy-ssl-proxy:
+    image: caddy:2-alpine
+    container_name: caddy-ssl-proxy
+    restart: always
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      - DOMAIN_NAME=${DOMAIN_NAME:-localhost}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    networks:
+      - bot-network
+    depends_on:
+      - whatsapp-bot
+
+networks:
+  bot-network:
+    driver: bridge
+
+volumes:
+  caddy_data:
+  caddy_config:

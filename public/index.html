@@ -1,0 +1,1576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WhatsApp 24/7 Suite | Enterprise WhatsApp Business Cloud API</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css?v=4.0">
+</head>
+<body>
+
+  <!-- =============================================================
+       LEFT SIDEBAR NAVIGATION
+       ============================================================= -->
+  <aside class="sidebar">
+    <!-- Brand -->
+    <div class="brand">
+      <div class="brand-icon-wrap">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0B111B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+        </svg>
+      </div>
+      <div class="brand-title">
+        <h1>WhatsApp 24/7</h1>
+        <div class="brand-status">
+          <span class="status-dot"></span> Live on Oracle Cloud
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 1: Core Views -->
+    <div class="nav-section-title">Core Management</div>
+    <ul class="nav-menu">
+      <li>
+        <button class="nav-link active" data-tab="view-dashboard">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          <span>Dashboard</span>
+        </button>
+      </li>
+      <li>
+        <button class="nav-link" data-tab="view-inbox">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          <span>Client Inbox</span>
+          <span class="nav-badge-pill" id="inbox-badge">1</span>
+        </button>
+      </li>
+      <li>
+        <button class="nav-link" data-tab="view-simulator">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+          <span>Live Simulator</span>
+        </button>
+      </li>
+      <li>
+        <button class="nav-link" data-tab="view-rules">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          <span>Bot Rules & FAQs</span>
+        </button>
+      </li>
+      <li>
+        <button class="nav-link" data-tab="view-analytics">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          <span>Analytics & Health</span>
+        </button>
+      </li>
+      <li>
+        <button class="nav-link" data-tab="view-settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span>API & Meta Settings</span>
+        </button>
+      </li>
+    </ul>
+
+    <!-- Section 2: Business & Growth -->
+    <div class="nav-section-title">Business & Marketing</div>
+    <ul class="nav-menu">
+      <li>
+        <button class="nav-link" data-tab="view-campaigns">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+          <span>Campaign Manager</span>
+          <span class="nav-badge-subtle">Bulk</span>
+        </button>
+      </li>
+      <li>
+        <button class="nav-link" data-tab="view-templates">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+          <span>Message Templates</span>
+        </button>
+      </li>
+      <li>
+        <button class="nav-link" data-tab="view-contacts">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span>Contacts & CRM</span>
+        </button>
+      </li>
+    </ul>
+
+    <!-- Section 3: Developer & System -->
+    <div class="nav-section-title">Developer & Ops</div>
+    <ul class="nav-menu">
+      <li>
+        <button class="nav-link" data-tab="view-webhook-logs">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          <span>Webhook Logs</span>
+        </button>
+      </li>
+      <li>
+        <button class="nav-link" data-tab="view-team">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
+          <span>Team Management</span>
+        </button>
+      </li>
+      <li>
+        <button class="nav-link" data-tab="view-api-docs">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          <span>API Documentation</span>
+        </button>
+      </li>
+    </ul>
+
+    <!-- Sidebar Host / User Footer -->
+    <div class="sidebar-footer-box">
+      <div class="host-badge-row">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: #64748B;"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>
+        <div class="host-info">
+          <div>Host: <strong>Oracle Cloud (OCI)</strong></div>
+          <div class="host-uptime">
+            <span class="status-dot"></span> Uptime: <span class="uptime-val" id="sidebar-uptime">0d 0h 14m 24s</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="user-profile-row">
+        <div class="user-left">
+          <div class="user-avatar">S</div>
+          <div>
+            <div class="user-name">Smit Gadhavi</div>
+            <div class="user-role">Administrator</div>
+          </div>
+        </div>
+        <span class="tag-badge tag-engine" style="padding: 2px 8px; font-size: 0.68rem;">Live</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- =============================================================
+       MAIN CONTENT CONTAINER
+       ============================================================= -->
+  <div class="main-wrapper">
+
+    <!-- Topbar -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="topbar-page-title">
+          <span id="page-title-label">Dashboard</span>
+        </div>
+        <span class="topbar-separator">|</span>
+        <div class="topbar-meta-badge">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#0081FB">
+            <path d="M16.96 4.54c-1.74 0-3.3.83-4.3 2.14-1-1.31-2.56-2.14-4.3-2.14C4.84 4.54 2 7.37 2 10.87c0 4.12 4.18 7.82 9.53 11.23.51.32 1.15.32 1.66 0 5.35-3.41 9.53-7.11 9.53-11.23 0-3.5-2.84-6.33-6.76-6.33zM12 18.57C7.6 15.65 4.15 12.63 4.15 10.87c0-2.31 1.76-4.18 4.21-4.18 1.49 0 2.87.82 3.64 2.13.34.58 1.18.58 1.52 0 .77-1.31 2.15-2.13 3.64-2.13 2.45 0 4.21 1.87 4.21 4.18 0 1.76-3.45 4.78-7.85 7.7z"/>
+          </svg>
+          <span>Meta Cloud API v21.0</span>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <span class="tag-badge tag-oracle">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>
+          OCI Compute Always Free
+        </span>
+        <span class="tag-badge tag-engine">
+          <span class="status-dot"></span>
+          24/7 Engine Ready
+        </span>
+
+        <button class="icon-btn" title="Refresh Live Data" onclick="refreshAllData()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+        </button>
+        <button class="theme-toggle-pill" id="theme-toggle-btn" title="Toggle Light / Dark Theme" onclick="toggleTheme()">
+          <span class="theme-toggle-dot">
+            <svg id="theme-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          </span>
+          <span id="theme-mode-text" style="font-size: 0.74rem; font-weight: 600;">Dark</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- =============================================================
+         PAGE 1: DASHBOARD (Active Default Page)
+         ============================================================= -->
+    <div class="content-scroll tab-pane active" id="view-dashboard">
+      <div class="dashboard-grid">
+
+        <!-- Hero Mission Banner -->
+        <section class="hero-banner">
+          <div class="hero-content">
+            <div class="hero-logo-box">
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0B111B" stroke-width="2.3">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+              </svg>
+            </div>
+            <div class="hero-text">
+              <h2>WhatsApp 24/7 Operations Hub</h2>
+              <p>Autonomous AI & live human triage deployed on Oracle Cloud Always Free compute.</p>
+              <div class="hero-badges-row">
+                <span class="status-pill-active">● 24/7 Bot Active</span>
+                <span class="status-pill-teal">Meta Graph API v21.0</span>
+                <span class="tag-badge" style="background: rgba(255,255,255,0.06); color: var(--text-secondary);">Response Time: ~0.8s</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-actions">
+            <button class="btn-primary" onclick="switchTab('view-simulator')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+              <span>Test Simulator</span>
+            </button>
+            <button class="btn-outline" onclick="openCampaignModal()">
+              <span>+ New Broadcast</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- 4-Column Key Metrics -->
+        <section class="metrics-row">
+          <!-- Metric 1: Message Volume -->
+          <div class="metric-card">
+            <div class="metric-left">
+              <div class="metric-icon-wrap green">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              </div>
+              <div class="metric-info">
+                <h4>Message Volume</h4>
+                <div class="metric-val-row">
+                  <span class="metric-number" id="dash-total-msgs">12,489</span>
+                  <span class="metric-delta up-green">↑ 14.2%</span>
+                </div>
+              </div>
+            </div>
+            <svg class="sparkline-svg" viewBox="0 0 80 36">
+              <path d="M 0 30 Q 15 32, 25 24 T 45 22 T 60 12 T 80 6" fill="none" stroke="#25D366" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+
+          <!-- Metric 2: Active Users -->
+          <div class="metric-card">
+            <div class="metric-left">
+              <div class="metric-icon-wrap teal">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              </div>
+              <div class="metric-info">
+                <h4>Active Clients</h4>
+                <div class="metric-val-row">
+                  <span class="metric-number" id="dash-active-clients">2,340</span>
+                  <span class="metric-delta up-blue">↑ 18.5%</span>
+                </div>
+              </div>
+            </div>
+            <svg class="sparkline-svg" viewBox="0 0 80 36">
+              <path d="M 0 28 Q 20 20, 35 25 T 55 18 T 70 8 T 80 4" fill="none" stroke="#00BFA5" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+
+          <!-- Metric 3: Delivery Rate -->
+          <div class="metric-card">
+            <div class="metric-left">
+              <div class="metric-icon-wrap purple">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              <div class="metric-info">
+                <h4>Delivery Rate</h4>
+                <div class="metric-val-row">
+                  <span class="metric-number">99.4%</span>
+                  <span class="metric-delta up-purple">↑ 0.2%</span>
+                </div>
+              </div>
+            </div>
+            <svg class="sparkline-svg" viewBox="0 0 80 36">
+              <path d="M 0 24 Q 20 28, 35 20 T 55 14 T 70 8 T 80 6" fill="none" stroke="#A855F7" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+
+          <!-- Metric 4: API Health & Uptime -->
+          <div class="metric-card">
+            <div class="metric-left">
+              <div class="metric-icon-wrap blue">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              </div>
+              <div class="metric-info">
+                <h4>Uptime & Health</h4>
+                <div class="metric-val-row">
+                  <span class="metric-number">99.9%</span>
+                  <span class="tag-badge tag-engine" style="padding: 1px 6px; font-size: 0.68rem;">142ms</span>
+                </div>
+              </div>
+            </div>
+            <svg class="sparkline-svg" viewBox="0 0 80 36">
+              <path d="M 0 28 Q 20 25, 40 22 T 60 16 T 75 10 T 80 8" fill="none" stroke="#3B82F6" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+        </section>
+
+        <!-- Middle Row: Message Volume Traffic Visualizer & Oracle Infrastructure -->
+        <section class="grid-3col">
+          <!-- Message Traffic Overview -->
+          <div class="panel-card">
+            <div class="panel-header">
+              <div class="panel-title-group">
+                <div class="panel-icon-badge">📊</div>
+                <div class="panel-title-text">
+                  <h3>Message Volume & Triage Trends</h3>
+                  <p>Inbound client queries vs automated 24/7 resolutions.</p>
+                </div>
+              </div>
+
+              <div class="inbox-filter-pills">
+                <button class="filter-chip active" onclick="setVolumeView('24h', this)">24 Hours</button>
+                <button class="filter-chip" onclick="setVolumeView('7d', this)">7 Days</button>
+                <button class="filter-chip" onclick="setVolumeView('30d', this)">30 Days</button>
+              </div>
+            </div>
+
+            <!-- CSS Bar Graph Visualizer -->
+            <div style="display: flex; flex-direction: column; gap: 14px; padding: 10px 0;">
+              <div style="display: flex; align-items: flex-end; justify-content: space-between; height: 160px; padding: 0 10px; border-bottom: 1px solid var(--border-subtle); gap: 10px;">
+                <div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; height: 100%; justify-content: flex-end;">
+                  <div style="width: 100%; background: linear-gradient(180deg, var(--wa-green) 0%, rgba(37,211,102,0.2) 100%); height: 65%; border-radius: 6px 6px 0 0;" title="00:00 - 04:00: 420 msgs"></div>
+                  <span style="font-size: 0.68rem; color: var(--text-muted);">04:00</span>
+                </div>
+                <div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; height: 100%; justify-content: flex-end;">
+                  <div style="width: 100%; background: linear-gradient(180deg, var(--wa-green) 0%, rgba(37,211,102,0.2) 100%); height: 85%; border-radius: 6px 6px 0 0;" title="04:00 - 08:00: 780 msgs"></div>
+                  <span style="font-size: 0.68rem; color: var(--text-muted);">08:00</span>
+                </div>
+                <div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; height: 100%; justify-content: flex-end;">
+                  <div style="width: 100%; background: linear-gradient(180deg, var(--wa-teal) 0%, rgba(0,191,165,0.2) 100%); height: 100%; border-radius: 6px 6px 0 0; box-shadow: 0 0 12px rgba(0,191,165,0.3);" title="08:00 - 12:00: 1,420 msgs (Peak)"></div>
+                  <span style="font-size: 0.68rem; color: var(--wa-teal); font-weight: 700;">12:00</span>
+                </div>
+                <div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; height: 100%; justify-content: flex-end;">
+                  <div style="width: 100%; background: linear-gradient(180deg, var(--wa-green) 0%, rgba(37,211,102,0.2) 100%); height: 90%; border-radius: 6px 6px 0 0;" title="12:00 - 16:00: 1,210 msgs"></div>
+                  <span style="font-size: 0.68rem; color: var(--text-muted);">16:00</span>
+                </div>
+                <div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; height: 100%; justify-content: flex-end;">
+                  <div style="width: 100%; background: linear-gradient(180deg, var(--wa-green) 0%, rgba(37,211,102,0.2) 100%); height: 75%; border-radius: 6px 6px 0 0;" title="16:00 - 20:00: 890 msgs"></div>
+                  <span style="font-size: 0.68rem; color: var(--text-muted);">20:00</span>
+                </div>
+                <div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; height: 100%; justify-content: flex-end;">
+                  <div style="width: 100%; background: linear-gradient(180deg, var(--wa-green) 0%, rgba(37,211,102,0.2) 100%); height: 50%; border-radius: 6px 6px 0 0;" title="20:00 - 24:00: 510 msgs"></div>
+                  <span style="font-size: 0.68rem; color: var(--text-muted);">24:00</span>
+                </div>
+              </div>
+
+              <div style="display: flex; align-items: center; justify-content: space-between; font-size: 0.76rem; color: var(--text-secondary); padding: 0 4px;">
+                <div style="display: flex; align-items: center; gap: 8px;">
+                  <span style="width: 10px; height: 10px; border-radius: 2px; background: var(--wa-green);"></span>
+                  <span>Automated Triage (92.4%)</span>
+                </div>
+                <div style="display: flex; align-items: center; gap: 8px;">
+                  <span style="width: 10px; height: 10px; border-radius: 2px; background: var(--wa-teal);"></span>
+                  <span>Human Escalated (7.6%)</span>
+                </div>
+                <span style="font-family: var(--font-mono); color: var(--wa-green);">Avg Response: 0.8s</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Oracle Cloud & Infrastructure Stack -->
+          <div class="panel-card">
+            <div class="panel-header">
+              <div class="panel-title-group">
+                <div class="panel-icon-badge">☁️</div>
+                <div class="panel-title-text">
+                  <h3>Cloud Infrastructure</h3>
+                  <p>Oracle Cloud (OCI) Compute</p>
+                </div>
+              </div>
+              <span class="status-pill-active">Healthy</span>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 12px;">
+              <div class="activity-item">
+                <div class="activity-left">
+                  <span style="font-size: 1.1rem;">⚡</span>
+                  <div>
+                    <div class="activity-title">OCI Compute Ampere A1</div>
+                    <div class="activity-subtitle">4 OCPUs, 24 GB RAM (Always Free)</div>
+                  </div>
+                </div>
+                <span class="tag-badge tag-engine" style="padding: 2px 6px;">0.18 Load</span>
+              </div>
+
+              <div class="activity-item">
+                <div class="activity-left">
+                  <span style="font-size: 1.1rem;">🔒</span>
+                  <div>
+                    <div class="activity-title">Reverse Proxy & SSL</div>
+                    <div class="activity-subtitle">Caddy Auto HTTPS (TLS 1.3)</div>
+                  </div>
+                </div>
+                <span class="status-pill-teal" style="padding: 2px 6px;">Active</span>
+              </div>
+
+              <div class="activity-item">
+                <div class="activity-left">
+                  <span style="font-size: 1.1rem;">📡</span>
+                  <div>
+                    <div class="activity-title">Meta Webhook Ingress</div>
+                    <div class="activity-subtitle">Zero-downtime PM2 / systemd</div>
+                  </div>
+                </div>
+                <span class="status-pill-active" style="padding: 2px 6px;">200 OK</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Bottom Row: Recent Activity & Quick Action Center -->
+        <section class="grid-2col">
+          <!-- Recent Activity -->
+          <div class="panel-card">
+            <div class="panel-header">
+              <div class="panel-title-group">
+                <div class="panel-icon-badge">⚡</div>
+                <div class="panel-title-text">
+                  <h3>Recent Live Activity</h3>
+                  <p>Real-time customer interactions & automated triggers.</p>
+                </div>
+              </div>
+              <button class="btn-outline-small" onclick="loadConversations()">Refresh</button>
+            </div>
+
+            <div class="activity-list" id="dashboard-recent-activity">
+              <!-- Dynamically populated -->
+              <div class="activity-item">
+                <div class="activity-left">
+                  <div class="activity-badge wa">💬</div>
+                  <div>
+                    <div class="activity-title">Alex Client (+15550192834)</div>
+                    <div class="activity-subtitle">Requested Human Representative Handoff</div>
+                  </div>
+                </div>
+                <span class="activity-time">Just now</span>
+              </div>
+              <div class="activity-item">
+                <div class="activity-left">
+                  <div class="activity-badge bot">🤖</div>
+                  <div>
+                    <div class="activity-title">Bot Auto-Reply Sent</div>
+                    <div class="activity-subtitle">Dispatched "Services & Consultation" menu</div>
+                  </div>
+                </div>
+                <span class="activity-time">2m ago</span>
+              </div>
+              <div class="activity-item">
+                <div class="activity-left">
+                  <div class="activity-badge wa">✓</div>
+                  <div>
+                    <div class="activity-title">Webhook Verification Ping</div>
+                    <div class="activity-subtitle">Meta Cloud API subscription healthy</div>
+                  </div>
+                </div>
+                <span class="activity-time">5m ago</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bot Quick Operations & Delivery Health -->
+          <div class="panel-card">
+            <div class="panel-header">
+              <div class="panel-title-group">
+                <div class="panel-icon-badge">🎯</div>
+                <div class="panel-title-text">
+                  <h3>Delivery SLA & Automation Health</h3>
+                  <p>Quality of service benchmarks on WhatsApp Cloud API.</p>
+                </div>
+              </div>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 16px;">
+              <div class="progress-container">
+                <div class="progress-labels">
+                  <span>Message Delivery Success</span>
+                  <strong style="color: var(--wa-green);">99.4% (12,414 / 12,489)</strong>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill" style="width: 99.4%;"></div>
+                </div>
+              </div>
+
+              <div class="progress-container">
+                <div class="progress-labels">
+                  <span>Customer Read Receipts (Blue ✓✓)</span>
+                  <strong style="color: var(--wa-teal);">88.6% (11,065 / 12,489)</strong>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill" style="width: 88.6%; background: var(--wa-teal);"></div>
+                </div>
+              </div>
+
+              <div class="progress-container">
+                <div class="progress-labels">
+                  <span>Bot 24/7 Autonomous Resolution</span>
+                  <strong style="color: var(--accent-blue);">92.4% without human agent</strong>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill" style="width: 92.4%; background: var(--accent-blue);"></div>
+                </div>
+              </div>
+
+              <div style="display: flex; gap: 10px; margin-top: 4px;">
+                <button class="btn-primary" style="flex: 1;" onclick="switchTab('view-inbox')">
+                  Open Client Inbox ➔
+                </button>
+                <button class="btn-secondary" style="flex: 1;" onclick="switchTab('view-rules')">
+                  Configure Bot Rules
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+
+    <!-- =============================================================
+         PAGE 2: CLIENT INBOX (WhatsApp-Style 3-Pane Interface)
+         ============================================================= -->
+    <div class="content-scroll tab-pane" id="view-inbox" style="padding: 16px 24px;">
+      <div class="inbox-3pane">
+        
+        <!-- Left: Contacts Directory -->
+        <div class="inbox-contacts-panel">
+          <div class="inbox-contacts-header">
+            <div class="inbox-contacts-top">
+              <h3 style="font-size: 0.95rem; font-weight: 700;">Client Conversations</h3>
+              <span class="nav-badge-pill" id="inbox-count-badge">1</span>
+            </div>
+
+            <!-- Search input with icon -->
+            <div style="position: relative; display: flex; align-items: center;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="position: absolute; left: 11px; color: var(--text-muted); pointer-events: none;"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input type="text" id="inbox-search-input" class="styled-input" placeholder="Search client by name or phone..." style="padding-left: 32px; padding-right: 12px; font-size: 0.78rem;" oninput="filterInboxContacts(this.value)">
+            </div>
+
+            <!-- Filter chips -->
+            <div class="inbox-filter-pills">
+              <button class="filter-chip active" onclick="setInboxFilter('all', this)">All</button>
+              <button class="filter-chip" onclick="setInboxFilter('unread', this)">Unread</button>
+              <button class="filter-chip" onclick="setInboxFilter('human', this)">Needs Human</button>
+              <button class="filter-chip" onclick="setInboxFilter('vip', this)">VIPs</button>
+            </div>
+          </div>
+
+          <div class="inbox-contacts-list" id="inbox-list">
+            <!-- Populated dynamically by app.js -->
+          </div>
+        </div>
+
+        <!-- Center: WhatsApp Chat Window -->
+        <div class="inbox-chat-window">
+          <!-- Chat Header -->
+          <div class="inbox-chat-header">
+            <div class="inbox-chat-header-info">
+              <div class="contact-avatar-wrap">
+                <div class="contact-avatar" id="inbox-header-avatar">A</div>
+                <span class="online-indicator-dot" title="Online via WhatsApp Cloud API"></span>
+              </div>
+              <div class="contact-header-details">
+                <div class="contact-header-name-row">
+                  <h4 id="inbox-title-name">Alex Client</h4>
+                  <svg class="verified-badge" viewBox="0 0 24 24" title="Meta Official Verified Business"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                </div>
+                <p id="inbox-title-phone" style="font-size: 0.74rem; color: var(--wa-green); font-family: var(--font-mono);">+15550192834 ● Live on WhatsApp</p>
+              </div>
+            </div>
+
+            <div class="inbox-chat-header-actions">
+              <select id="chat-assign-select" class="styled-select" onchange="assignActiveContact(this.value)" title="Assign conversation to agent">
+                <option value="Smit Gadhavi">👤 Smit Gadhavi</option>
+                <option value="Priya Sharma">👤 Priya Sharma</option>
+                <option value="Autonomous Bot">🤖 Bot Autonomous</option>
+              </select>
+              <button class="btn-resolve" onclick="markActiveConversationResolved()" title="Resolve and clear handoff flag">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Resolve</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Chat Stream Messages -->
+          <div class="chat-stream-area" id="inbox-chat-thread">
+            <div class="chat-date-pill">TODAY</div>
+            <div class="chat-encryption-notice">
+              🔒 End-to-end encrypted with Meta WhatsApp Business Cloud API.
+            </div>
+          </div>
+
+          <!-- Canned Quick Replies Ribbon -->
+          <div class="canned-responses-bar">
+            <span class="canned-label">Canned:</span>
+            <button class="canned-chip" onclick="insertCannedReply('greeting')">👋 Greeting</button>
+            <button class="canned-chip" onclick="insertCannedReply('hours')">🕒 Hours</button>
+            <button class="canned-chip" onclick="insertCannedReply('services')">💼 Services</button>
+            <button class="canned-chip" onclick="insertCannedReply('pricing')">💰 Pricing</button>
+            <button class="canned-chip" onclick="insertCannedReply('agent')">🙋‍♂️ Agent Taken</button>
+          </div>
+
+          <!-- Bottom Agent Input Bar -->
+          <div class="inbox-input-container">
+            <button class="input-tool-btn" type="button" title="Quick Emoji" onclick="insertEmoji('👋')">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+            </button>
+            <input type="text" id="agent-input-text" class="styled-input inbox-chat-input" placeholder="Type response as Support Agent..." autocomplete="off" spellcheck="false" onkeypress="if(event.key==='Enter') sendAgentMessage()">
+            <button class="btn-send-message" onclick="sendAgentMessage()" title="Send WhatsApp Message (Enter)">
+              <span>Send</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right: Customer Profile Drawer -->
+        <div class="inbox-profile-panel">
+          <div class="profile-avatar-center">
+            <div class="profile-large-avatar-wrap">
+              <div class="profile-large-avatar" id="drawer-avatar">A</div>
+              <span class="profile-status-ring" title="Active on WhatsApp"></span>
+            </div>
+            <h4 id="drawer-name" style="font-size: 1rem; font-weight: 700; color: var(--text-primary);">Alex Client</h4>
+            <div class="profile-phone-row">
+              <span id="drawer-phone">+15550192834</span>
+              <button class="btn-copy-icon" onclick="copyDrawerPhone()" title="Copy Phone Number">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              </button>
+            </div>
+            <span class="status-pill-active" id="drawer-tag-badge">VIP Client</span>
+          </div>
+
+          <!-- Quick Actions -->
+          <div class="profile-quick-actions">
+            <button class="profile-action-btn" onclick="testInSimulatorActive()" title="Simulate this conversation">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+              <span>Simulator</span>
+            </button>
+            <button class="profile-action-btn" onclick="copyClientInfo()" title="Copy Customer Details">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span>Copy Info</span>
+            </button>
+          </div>
+
+          <div class="field-block">
+            <label class="field-label">Assigned Agent</label>
+            <input type="text" id="drawer-assigned-agent" class="styled-input" value="Smit Gadhavi" readonly style="cursor: default;">
+          </div>
+
+          <div class="field-block">
+            <label class="field-label">Customer Email</label>
+            <input type="text" id="drawer-email" class="styled-input" value="alex.client@company.com" placeholder="Add email...">
+          </div>
+
+          <div class="field-block">
+            <label class="field-label">Customer Labels / Tags</label>
+            <div class="drawer-tags-list" id="drawer-tags-container">
+              <span class="tag-badge tag-engine">VIP <button class="tag-remove-x" onclick="removeTag(this, 'VIP')">×</button></span>
+              <span class="tag-badge tag-oracle">Priority <button class="tag-remove-x" onclick="removeTag(this, 'Priority')">×</button></span>
+              <button class="btn-outline-small" onclick="addCustomerTagPrompt()" style="padding: 2px 8px; font-size: 0.7rem;">+ Tag</button>
+            </div>
+          </div>
+
+          <div class="field-block">
+            <div class="notes-header-row">
+              <label class="field-label" style="margin-bottom: 0;">Internal Support Notes</label>
+              <span class="notes-status-saved" id="notes-saved-indicator">Auto-saved</span>
+            </div>
+            <textarea id="drawer-notes" class="styled-input" rows="3" placeholder="Add private agent notes about this client..." onblur="saveCustomerNotes()" style="resize: vertical; min-height: 70px;"></textarea>
+          </div>
+
+          <div class="drawer-bottom-actions">
+            <button class="btn-outline-small" style="width: 100%; justify-content: center; height: 34px;" onclick="sendTemplateToActiveClient()">
+              📑 Send Meta Template Message
+            </button>
+            <button class="btn-outline-small" style="width: 100%; justify-content: center; height: 34px; color: #EF4444; border-color: rgba(239,68,68,0.25);" onclick="clearActiveChatHistory()">
+              🗑️ Clear Local History
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- =============================================================
+         PAGE 3: LIVE SIMULATOR
+         ============================================================= -->
+    <div class="content-scroll tab-pane" id="view-simulator">
+      <div class="sim-grid-layout">
+
+        <!-- Left: Smartphone Device Mockup -->
+        <div class="phone-device">
+          <!-- Top Phone Status Bar & Notch -->
+          <div class="phone-status-bar">
+            <span>09:41</span>
+            <div class="phone-dynamic-notch"></div>
+            <div style="display: flex; align-items: center; gap: 4px;">
+              <span>5G</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="6" width="18" height="12" rx="2"/><line x1="23" y1="11" x2="23" y2="13"/></svg>
+            </div>
+          </div>
+
+          <!-- WhatsApp Chat Header Bar -->
+          <div class="phone-bar">
+            <div class="phone-bar-left">
+              <span style="color: #25D366; cursor: pointer;">‹</span>
+              <div class="phone-avatar-wrap">WA</div>
+              <div>
+                <div class="phone-biz-name">
+                  <span id="sim-bar-title">Acme Solutions</span>
+                  <svg class="verified-badge" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                </div>
+                <div class="phone-status-text" id="sim-status-label">● Online (24/7 Bot)</div>
+              </div>
+            </div>
+
+            <button class="btn-outline-small" style="padding: 4px 8px; font-size: 0.7rem;" onclick="resetSimulator()" title="Reset to initial welcome message">
+              ↺ Reset
+            </button>
+          </div>
+
+          <!-- Chat Stream Messages -->
+          <div class="phone-chat-stream" id="sim-chat-stream">
+            <div class="chat-date-pill">TODAY</div>
+            <div class="chat-encryption-notice">
+              🔒 Messages are end-to-end encrypted with Meta WhatsApp Business Cloud API.
+            </div>
+          </div>
+
+          <!-- Phone Bottom Input Bar -->
+          <div class="phone-bottom-input">
+            <div class="phone-input-wrap">
+              <span style="font-size: 1rem; cursor: pointer;">😊</span>
+              <input type="text" id="sim-input-box" class="phone-input-field" placeholder="Type WhatsApp message..." autocomplete="off" spellcheck="false">
+              <span style="font-size: 1rem; cursor: pointer;">📎</span>
+            </div>
+            <button class="phone-send-circle-btn" id="sim-send-action" title="Send message to bot">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right: Simulator Sandbox Controls & Live API Inspector -->
+        <div class="sim-controls-panel">
+          
+          <div class="panel-card">
+            <div class="panel-header">
+              <div class="panel-title-group">
+                <div class="panel-icon-badge">⚡</div>
+                <div class="panel-title-text">
+                  <h3>Interactive Test Actions & Triggers</h3>
+                  <p>Click any quick chip to simulate client responses & menu buttons:</p>
+                </div>
+              </div>
+              <span class="status-pill-active">Interactive Sandbox</span>
+            </div>
+
+            <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px;">
+              <button class="btn-outline-small" onclick="simTrigger('Hello')">👋 "Hello"</button>
+              <button class="btn-outline-small" onclick="simTrigger('What are your services?')">💼 "Services"</button>
+              <button class="btn-outline-small" onclick="simTrigger('What are your hours?')">🕒 "Working Hours"</button>
+              <button class="btn-outline-small" onclick="simTrigger('Pricing')">💰 "Pricing"</button>
+              <button class="btn-outline-small" onclick="simTrigger('I want to speak with an agent')">🙋‍♂️ "Talk to Human"</button>
+              <button class="btn-outline-small" onclick="simTrigger('Refund')">💳 "Refund Policy"</button>
+              <button class="btn-outline-small" onclick="simTrigger('Location')">📍 "Location"</button>
+              <button class="btn-outline-small" onclick="simTrigger('Demo')">🎥 "Request Demo"</button>
+            </div>
+
+            <!-- Template Tester in Simulator -->
+            <div style="border-top: 1px solid var(--border-subtle); padding-top: 14px;">
+              <label class="field-label" style="margin-bottom: 6px;">Test Meta-Approved Template</label>
+              <div style="display: grid; grid-template-columns: 1fr 140px; gap: 10px;">
+                <select id="sim-template-select" class="styled-input">
+                  <option value="welcome_onboarding">welcome_onboarding (Utility)</option>
+                  <option value="appointment_reminder">appointment_reminder (Utility)</option>
+                  <option value="enterprise_automation_offer">enterprise_automation_offer (Marketing)</option>
+                </select>
+                <button class="btn-teal" onclick="sendSelectedTemplateToSim()">
+                  Send Template
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Live API Response & Packet Inspector -->
+          <div class="panel-card">
+            <div class="panel-header">
+              <div class="panel-title-group">
+                <div class="panel-icon-badge">🔍</div>
+                <div class="panel-title-text">
+                  <h3>Live Meta Graph API Packet Inspector</h3>
+                  <p>Real-time simulated or live Cloud API payload inspection</p>
+                </div>
+              </div>
+              <button class="btn-outline-small" onclick="copyApiInspectorPayload()">Copy JSON</button>
+            </div>
+
+            <div class="json-inspector-box" id="sim-packet-inspector">
+{
+  "endpoint": "POST https://graph.facebook.com/v21.0/messages",
+  "status": 200,
+  "statusText": "OK",
+  "headers": {
+    "content-type": "application/json",
+    "x-fb-request-id": "A4xZ_89kM01928"
+  },
+  "payload": {
+    "messaging_product": "whatsapp",
+    "recipient_type": "individual",
+    "to": "+15550192834",
+    "type": "interactive",
+    "interactive": {
+      "type": "button",
+      "body": { "text": "Hello Alex! Welcome to Acme Solutions." },
+      "action": { "buttons": [...] }
+    }
+  }
+}</div>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+
+    <!-- =============================================================
+         PAGE 4: BOT RULES & FAQS
+         ============================================================= -->
+    <div class="content-scroll tab-pane" id="view-rules">
+      <div class="rules-container">
+
+        <!-- Brand & Standard Responses -->
+        <div class="panel-card">
+          <div class="panel-header">
+            <div class="panel-title-group">
+              <div class="panel-icon-badge">🤖</div>
+              <div class="panel-title-text">
+                <h3>Bot Persona & Standard Business Responses</h3>
+                <p>Configure automated messages dispatched 24/7 on WhatsApp.</p>
+              </div>
+            </div>
+            <button class="btn-primary" onclick="saveBotSettings()">
+              <span>Save Changes</span>
+            </button>
+          </div>
+
+          <div class="field-block">
+            <label class="field-label">Business / Brand Display Name</label>
+            <input type="text" id="rule-biz-name" class="styled-input" value="Acme Solutions">
+          </div>
+
+          <div class="field-block">
+            <label class="field-label">Welcome Greeting Message</label>
+            <textarea id="rule-greeting" class="styled-input" rows="2"></textarea>
+            <div class="field-hint">Sent automatically when a new client says "Hi", "Hello", or "Start".</div>
+          </div>
+
+          <div class="field-block">
+            <label class="field-label">Operating Hours & Support Policy</label>
+            <textarea id="rule-hours" class="styled-input" rows="3"></textarea>
+          </div>
+
+          <div class="field-block">
+            <label class="field-label">Services & Solutions Text</label>
+            <textarea id="rule-services" class="styled-input" rows="3"></textarea>
+          </div>
+
+          <div class="field-block" style="margin-bottom: 0;">
+            <label class="field-label">Fallback Response (When no keyword matches)</label>
+            <textarea id="rule-fallback" class="styled-input" rows="2" placeholder="Thank you for reaching out! 🙏 Our 24/7 assistant received your message..."></textarea>
+          </div>
+        </div>
+
+        <!-- Custom Keyword Triggers Engine -->
+        <div class="panel-card">
+          <div class="panel-header">
+            <div class="panel-title-group">
+              <div class="panel-icon-badge">⚡</div>
+              <div class="panel-title-text">
+                <h3>Visual Keyword Triggers Engine</h3>
+                <p>Map incoming client keywords to instant automated answers.</p>
+              </div>
+            </div>
+          </div>
+
+          <div id="rules-container" style="display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px;">
+            <!-- Rendered by app.js -->
+          </div>
+
+          <!-- Add Trigger Form -->
+          <div style="background: var(--bg-card-subtle); padding: 14px; border-radius: var(--radius-md); border: 1px solid var(--border-subtle); display: grid; grid-template-columns: 180px 1fr 100px; gap: 10px;">
+            <input type="text" id="new-kw" class="styled-input" placeholder="Keyword (e.g. warranty)">
+            <input type="text" id="new-ans" class="styled-input" placeholder="Automated bot reply...">
+            <button class="btn-primary" onclick="addKeywordRule()">+ Add</button>
+          </div>
+        </div>
+
+        <!-- FAQ Knowledge Base Management -->
+        <div class="panel-card">
+          <div class="panel-header">
+            <div class="panel-title-group">
+              <div class="panel-icon-badge">❓</div>
+              <div class="panel-title-text">
+                <h3>FAQ Knowledge Base Management</h3>
+                <p>Structured answers for common customer questions.</p>
+              </div>
+            </div>
+            <button class="btn-outline-small" onclick="openFaqModal()">+ Add New FAQ</button>
+          </div>
+
+          <div id="faqs-accordion-list">
+            <!-- Dynamically populated FAQs -->
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- =============================================================
+         PAGE 5: ANALYTICS & HEALTH
+         ============================================================= -->
+    <div class="content-scroll tab-pane" id="view-analytics">
+      <div class="analytics-grid">
+
+        <!-- Delivery Reports Overview -->
+        <section class="metrics-row">
+          <div class="metric-card">
+            <div class="metric-left">
+              <div class="metric-icon-wrap green">📨</div>
+              <div class="metric-info">
+                <h4>Total Sent</h4>
+                <div class="metric-val-row">
+                  <span class="metric-number" id="analytics-total-sent">12,489</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-left">
+              <div class="metric-icon-wrap teal">✓✓</div>
+              <div class="metric-info">
+                <h4>Delivered</h4>
+                <div class="metric-val-row">
+                  <span class="metric-number" id="analytics-total-delivered">12,414</span>
+                  <span class="metric-delta up-green">99.4%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-left">
+              <div class="metric-icon-wrap blue">👁️</div>
+              <div class="metric-info">
+                <h4>Read Receipts</h4>
+                <div class="metric-val-row">
+                  <span class="metric-number">11,065</span>
+                  <span class="metric-delta up-blue">88.6%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-left">
+              <div class="metric-icon-wrap purple">⚠️</div>
+              <div class="metric-info">
+                <h4>Failed / Bounced</h4>
+                <div class="metric-val-row">
+                  <span class="metric-number" style="color: #F87171;">75</span>
+                  <span class="tag-badge" style="background: rgba(239,68,68,0.1); color: #EF4444; padding: 1px 6px;">0.6%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Webhook Health & Ingress Latency -->
+        <section class="grid-2col">
+          <div class="panel-card">
+            <div class="panel-header">
+              <div class="panel-title-group">
+                <div class="panel-icon-badge">📡</div>
+                <div class="panel-title-text">
+                  <h3>Meta Webhook Health Monitor</h3>
+                  <p>Payload delivery, handshake tokens, and response rate.</p>
+                </div>
+              </div>
+              <span class="status-pill-active">99.98% Healthy</span>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 12px;">
+              <div class="activity-item">
+                <div class="activity-left">
+                  <span>🌐</span>
+                  <div>
+                    <div class="activity-title">Webhook SSL Verification</div>
+                    <div class="activity-subtitle">Valid TLS 1.3 certificate on Oracle Cloud</div>
+                  </div>
+                </div>
+                <span class="status-pill-teal">Valid</span>
+              </div>
+              <div class="activity-item">
+                <div class="activity-left">
+                  <span>⚡</span>
+                  <div>
+                    <div class="activity-title">Average Ingress Latency</div>
+                    <div class="activity-subtitle">Webhook arrival to bot dispatch</div>
+                  </div>
+                </div>
+                <strong style="color: var(--wa-green); font-family: var(--font-mono);">82ms</strong>
+              </div>
+              <div class="activity-item">
+                <div class="activity-left">
+                  <span>🛡️</span>
+                  <div>
+                    <div class="activity-title">Deduplication Guard</div>
+                    <div class="activity-subtitle">Idempotent filter active</div>
+                  </div>
+                </div>
+                <span class="status-pill-active">0 Duplicates</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-header">
+              <div class="panel-title-group">
+                <div class="panel-icon-badge">📉</div>
+                <div class="panel-title-text">
+                  <h3>Failed Message Inspector & Diagnostics</h3>
+                  <p>Root-cause analysis for undelivered messages.</p>
+                </div>
+              </div>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+              <div style="display: flex; justify-content: space-between; font-size: 0.8rem; padding: 8px 12px; background: var(--bg-card-subtle); border-radius: var(--radius-sm);">
+                <span>Invalid Client WhatsApp Number (400)</span>
+                <span style="color: #EF4444; font-weight: 700;">52 events</span>
+              </div>
+              <div style="display: flex; justify-content: space-between; font-size: 0.8rem; padding: 8px 12px; background: var(--bg-card-subtle); border-radius: var(--radius-sm);">
+                <span>Outside 24-Hour Customer Window (131047)</span>
+                <span style="color: var(--accent-amber); font-weight: 700;">19 events</span>
+              </div>
+              <div style="display: flex; justify-content: space-between; font-size: 0.8rem; padding: 8px 12px; background: var(--bg-card-subtle); border-radius: var(--radius-sm);">
+                <span>Meta Cloud API Rate Limit (130429)</span>
+                <span style="color: var(--wa-green); font-weight: 700;">4 events</span>
+              </div>
+              <p style="font-size: 0.74rem; color: var(--text-muted); margin-top: 4px;">
+                💡 To message clients outside the 24h window, use pre-approved <strong>Message Templates</strong>.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Live Server Logs & Ingress Stream -->
+        <div class="panel-card">
+          <div class="panel-header">
+            <div class="panel-title-group">
+              <div class="panel-icon-badge">📋</div>
+              <div class="panel-title-text">
+                <h3>Live Server Logs & Ingress Stream</h3>
+                <p>Real-time terminal output from Oracle Cloud Node.js engine</p>
+              </div>
+            </div>
+
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <div class="inbox-filter-pills">
+                <button class="filter-chip active" onclick="filterLogs('ALL', this)">ALL</button>
+                <button class="filter-chip" onclick="filterLogs('INFO', this)">INFO</button>
+                <button class="filter-chip" onclick="filterLogs('SUCCESS', this)">SUCCESS</button>
+                <button class="filter-chip" onclick="filterLogs('WARN', this)">WARN</button>
+                <button class="filter-chip" onclick="filterLogs('ERROR', this)">ERROR</button>
+              </div>
+              <button class="btn-outline-small" onclick="loadLogs()">↻ Refresh</button>
+            </div>
+          </div>
+
+          <div class="terminal-box" id="analytics-log-box">
+            <!-- Dynamically populated log entries -->
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- =============================================================
+         PAGE 6: API & META SETTINGS
+         ============================================================= -->
+    <div class="content-scroll tab-pane" id="view-settings">
+      <div class="settings-container">
+
+        <!-- Top Credentials Workspace -->
+        <div class="panel-card">
+          <div class="panel-header">
+            <div class="panel-title-group">
+              <div class="panel-icon-badge">🔑</div>
+              <div class="panel-title-text">
+                <h3>Meta WhatsApp Business API Credentials</h3>
+                <p>Configured in your local environment and synced with Meta Cloud API.</p>
+              </div>
+            </div>
+
+            <div class="status-pill-active" id="conn-status-pill" onclick="testMetaCredentials()" style="cursor: pointer;" title="Click to test live Meta connection">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>Test Connection</span>
+            </div>
+          </div>
+
+          <!-- Permanent Token -->
+          <div class="field-block">
+            <div style="display: flex; align-items: center; justify-content: space-between;">
+              <label class="field-label">Permanent Access Token (Meta System User)</label>
+              <span id="badge-token-status" class="status-pill-active" style="font-size: 0.68rem; padding: 2px 8px;">Secured in .env</span>
+            </div>
+            <div class="input-container">
+              <input type="password" id="input-token" class="styled-input" placeholder="•••••••••••••••• (Secured in .env)" readonly>
+              <button class="input-action-btn" onclick="toggleTokenVisibility()" title="Toggle visibility">
+                <svg id="eye-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+            <div class="field-hint">Stored securely on server in <span class="env-tag">WHATSAPP_TOKEN</span></div>
+          </div>
+
+          <!-- Phone Number ID -->
+          <div class="field-block">
+            <label class="field-label">Phone Number ID</label>
+            <input type="text" id="input-phone-id" class="styled-input" placeholder="Loading Phone ID..." readonly>
+            <div class="field-hint">Configured in your .env file as <span class="env-tag">PHONE_NUMBER_ID</span></div>
+          </div>
+
+          <!-- Webhook Verify Token -->
+          <div class="field-block" style="margin-bottom: 0;">
+            <div style="display: flex; align-items: center; justify-content: space-between;">
+              <label class="field-label">Webhook Verify Token</label>
+              <span id="badge-verify-status" class="status-pill-active" style="font-size: 0.68rem; padding: 2px 8px;">Secured in .env</span>
+            </div>
+            <input type="text" id="input-verify-token" class="styled-input" placeholder="•••••••••••••••• (Configured in .env)" readonly>
+            <div class="field-hint">Configured in your .env file as <span class="env-tag">WEBHOOK_VERIFY_TOKEN</span></div>
+          </div>
+        </div>
+
+        <!-- Webhook Setup & Oracle Cloud Status Row -->
+        <div class="grid-2col">
+          <!-- Webhook Setup Card -->
+          <div class="panel-card">
+            <div class="panel-header">
+              <div class="panel-title-group">
+                <div class="panel-icon-badge">🌐</div>
+                <div class="panel-title-text">
+                  <h3>Meta Developer Portal Webhook Setup</h3>
+                  <p>Copy this URL into your Meta App Dashboard:</p>
+                </div>
+              </div>
+            </div>
+
+            <div style="display: flex; gap: 8px; margin-bottom: 12px;">
+              <input type="text" id="webhook-url-display" class="styled-input" readonly value="https://your-domain.com/webhook" style="font-family: var(--font-mono); font-size: 0.78rem;">
+              <button class="btn-copy-action" onclick="copyWebhookUrl()">Copy</button>
+            </div>
+
+            <div style="font-size: 0.76rem; color: var(--text-secondary); line-height: 1.6;">
+              <p>✓ Subscribed Fields: <strong>messages</strong></p>
+              <p>✓ Ensure your Oracle instance domain is served over public HTTPS via Caddy reverse proxy.</p>
+            </div>
+          </div>
+
+          <!-- Setup Guide Timeline -->
+          <div class="panel-card">
+            <div class="panel-header">
+              <div class="panel-title-group">
+                <div class="panel-icon-badge">📖</div>
+                <div class="panel-title-text">
+                  <h3>Integration Steps</h3>
+                  <p>Follow these steps to complete Meta verification</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="guide-timeline">
+              <div class="timeline-step">
+                <div class="step-num">1</div>
+                <div class="step-content">
+                  <h5>Create a Meta Business Account</h5>
+                  <p>Go to <a href="https://business.facebook.com" target="_blank" style="color: var(--wa-green);">business.facebook.com ↗</a></p>
+                </div>
+              </div>
+              <div class="timeline-step">
+                <div class="step-num">2</div>
+                <div class="step-content">
+                  <h5>Get WhatsApp API Credentials</h5>
+                  <p>Generate system user access token & phone number ID</p>
+                </div>
+              </div>
+              <div class="timeline-step">
+                <div class="step-num">3</div>
+                <div class="step-content">
+                  <h5>Configure Webhook Callback</h5>
+                  <p>Set callback URL and verify token</p>
+                </div>
+              </div>
+              <div class="timeline-step">
+                <div class="step-num">4</div>
+                <div class="step-content">
+                  <h5>Test 24/7 Simulator</h5>
+                  <p>Verify instant auto-reply and handoff protocol</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- =============================================================
+         PAGE 7: CAMPAIGN MANAGER (Broadcast Tool)
+         ============================================================= -->
+    <div class="content-scroll tab-pane" id="view-campaigns">
+      <div style="max-width: 1100px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px;">
+        
+        <div class="panel-card">
+          <div class="panel-header">
+            <div class="panel-title-group">
+              <div class="panel-icon-badge">📢</div>
+              <div class="panel-title-text">
+                <h3>Bulk Campaign Manager</h3>
+                <p>Broadcast announcements, promotional notices, and updates to client segments.</p>
+              </div>
+            </div>
+            <button class="btn-primary" onclick="openCampaignModal()">
+              <span>+ Create Broadcast</span>
+            </button>
+          </div>
+
+          <div class="data-table-wrapper">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Campaign Name</th>
+                  <th>Target Segment</th>
+                  <th>Template Used</th>
+                  <th>Recipients</th>
+                  <th>Delivery Rate</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="campaigns-table-body">
+                <!-- Dynamically populated -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- =============================================================
+         PAGE 8: MESSAGE TEMPLATES
+         ============================================================= -->
+    <div class="content-scroll tab-pane" id="view-templates">
+      <div style="max-width: 1100px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px;">
+        
+        <div class="panel-card">
+          <div class="panel-header">
+            <div class="panel-title-group">
+              <div class="panel-icon-badge">📑</div>
+              <div class="panel-title-text">
+                <h3>Meta-Approved Message Templates</h3>
+                <p>Required by Meta for proactive client messaging outside the 24-hour service window.</p>
+              </div>
+            </div>
+            <div style="display: flex; gap: 8px;">
+              <button class="btn-secondary" onclick="syncTemplatesWithMeta()">↻ Sync Meta</button>
+              <button class="btn-primary" onclick="openTemplateModal()">+ New Template</button>
+            </div>
+          </div>
+
+          <div id="templates-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px;">
+            <!-- Dynamically populated templates cards -->
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- =============================================================
+         PAGE 9: CONTACTS & SEGMENTS (CRM)
+         ============================================================= -->
+    <div class="content-scroll tab-pane" id="view-contacts">
+      <div style="max-width: 1100px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px;">
+        
+        <div class="panel-card">
+          <div class="panel-header">
+            <div class="panel-title-group">
+              <div class="panel-icon-badge">👥</div>
+              <div class="panel-title-text">
+                <h3>Customer Database & Audience Segments</h3>
+                <p>Manage contact directories, tags, assigned agents, and interaction histories.</p>
+              </div>
+            </div>
+            <div style="display: flex; gap: 8px;">
+              <button class="btn-secondary" onclick="exportContactsCSV()">Export CSV</button>
+              <button class="btn-primary" onclick="openAddContactModal()">+ Add Contact</button>
+            </div>
+          </div>
+
+          <div class="data-table-wrapper">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Client Name</th>
+                  <th>WhatsApp Number</th>
+                  <th>Email</th>
+                  <th>Segment Tag</th>
+                  <th>Assigned Agent</th>
+                  <th>Total Messages</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="contacts-table-body">
+                <!-- Dynamically populated contacts -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- =============================================================
+         PAGE 10: WEBHOOK LOGS & PAYLOAD INSPECTOR
+         ============================================================= -->
+    <div class="content-scroll tab-pane" id="view-webhook-logs">
+      <div style="max-width: 1100px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px;">
+        
+        <div class="panel-card">
+          <div class="panel-header">
+            <div class="panel-title-group">
+              <div class="panel-icon-badge">🔍</div>
+              <div class="panel-title-text">
+                <h3>Incoming Webhook Packets Inspector</h3>
+                <p>Inspect incoming events, payloads, verify tokens, and headers from Meta.</p>
+              </div>
+            </div>
+            <div style="display: flex; gap: 8px;">
+              <button class="btn-outline-small" onclick="clearWebhookLogsHistory()">Clear Logs</button>
+              <button class="btn-outline-small" onclick="loadWebhookLogs()">↻ Refresh</button>
+            </div>
+          </div>
+
+          <div id="webhook-logs-list" style="display: flex; flex-direction: column; gap: 10px;">
+            <!-- Dynamically populated webhook events -->
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- =============================================================
+         PAGE 11: TEAM MANAGEMENT
+         ============================================================= -->
+    <div class="content-scroll tab-pane" id="view-team">
+      <div style="max-width: 1100px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px;">
+        
+        <div class="panel-card">
+          <div class="panel-header">
+            <div class="panel-title-group">
+              <div class="panel-icon-badge">🛡️</div>
+              <div class="panel-title-text">
+                <h3>Team Members & Role-Based Permissions</h3>
+                <p>Manage agent assignments, admin access, and desk permissions.</p>
+              </div>
+            </div>
+            <button class="btn-primary" onclick="openAddTeamModal()">+ Add Member</button>
+          </div>
+
+          <div class="data-table-wrapper">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Member Name</th>
+                  <th>Email Address</th>
+                  <th>System Role</th>
+                  <th>Status</th>
+                  <th>Assigned Chats</th>
+                </tr>
+              </thead>
+              <tbody id="team-table-body">
+                <!-- Dynamically populated team members -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- =============================================================
+         PAGE 12: API DOCUMENTATION
+         ============================================================= -->
+    <div class="content-scroll tab-pane" id="view-api-docs">
+      <div style="max-width: 1100px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px;">
+        
+        <div class="panel-card">
+          <div class="panel-header">
+            <div class="panel-title-group">
+              <div class="panel-icon-badge">📘</div>
+              <div class="panel-title-text">
+                <h3>Developer API Reference & Code Samples</h3>
+                <p>Endpoints for integrating WhatsApp 24/7 with external CRMs and databases.</p>
+              </div>
+            </div>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 16px;">
+            <div>
+              <h4 style="font-size: 0.9rem; color: var(--wa-green); margin-bottom: 6px;">1. Send Outbound WhatsApp Message</h4>
+              <p style="font-size: 0.78rem; color: var(--text-secondary); margin-bottom: 8px;">
+                <code>POST /api/messages/send</code> - Dispatches a message to a customer.
+              </p>
+              <div class="json-inspector-box">curl -X POST http://localhost:3000/api/messages/send \
+  -H "Content-Type: application/json" \
+  -d '{
+    "phone": "+15550192834",
+    "name": "Alex Client",
+    "text": "Hello from backend CRM API!",
+    "from": "agent"
+  }'</div>
+            </div>
+
+            <div>
+              <h4 style="font-size: 0.9rem; color: var(--wa-green); margin-bottom: 6px;">2. Server Health Check</h4>
+              <p style="font-size: 0.78rem; color: var(--text-secondary); margin-bottom: 8px;">
+                <code>GET /health</code> - Returns server uptime, memory, and status.
+              </p>
+              <div class="json-inspector-box">curl http://localhost:3000/health</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+  <!-- =============================================================
+       MODALS FOR CAMPAIGN, TEMPLATE, CONTACT, FAQ
+       ============================================================= -->
+  <!-- Create Campaign Modal -->
+  <div class="modal-overlay" id="modal-campaign">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Create New Broadcast Campaign</h3>
+        <button class="modal-close-btn" onclick="closeModal('modal-campaign')">×</button>
+      </div>
+      <div class="field-block">
+        <label class="field-label">Campaign Name</label>
+        <input type="text" id="camp-input-name" class="styled-input" placeholder="e.g. Q4 Flash Sale Announcement">
+      </div>
+      <div class="field-block">
+        <label class="field-label">Target Audience Segment</label>
+        <select id="camp-input-segment" class="styled-input">
+          <option value="All Clients">All Clients (2,340 contacts)</option>
+          <option value="VIP Clients">VIP Clients (420 contacts)</option>
+          <option value="Enterprise Leads">Enterprise Leads (180 contacts)</option>
+        </select>
+      </div>
+      <div class="field-block">
+        <label class="field-label">Approved Meta Template</label>
+        <select id="camp-input-template" class="styled-input">
+          <option value="welcome_onboarding">welcome_onboarding (Utility)</option>
+          <option value="enterprise_automation_offer">enterprise_automation_offer (Marketing)</option>
+          <option value="appointment_reminder">appointment_reminder (Utility)</option>
+        </select>
+      </div>
+      <div style="display: flex; justify-content: flex-end; gap: 8px;">
+        <button class="btn-secondary" onclick="closeModal('modal-campaign')">Cancel</button>
+        <button class="btn-primary" onclick="submitNewCampaign()">Launch Broadcast 🚀</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Create Template Modal -->
+  <div class="modal-overlay" id="modal-template">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Submit Meta Message Template</h3>
+        <button class="modal-close-btn" onclick="closeModal('modal-template')">×</button>
+      </div>
+      <div class="field-block">
+        <label class="field-label">Template Identifier (lowercase, underscores)</label>
+        <input type="text" id="tmpl-input-name" class="styled-input" placeholder="e.g. order_delivery_update">
+      </div>
+      <div class="field-block">
+        <label class="field-label">Category</label>
+        <select id="tmpl-input-category" class="styled-input">
+          <option value="UTILITY">UTILITY (Customer Support, Order Updates)</option>
+          <option value="MARKETING">MARKETING (Promotions, Product Announcements)</option>
+          <option value="AUTHENTICATION">AUTHENTICATION (One-Time Passwords)</option>
+        </select>
+      </div>
+      <div class="field-block">
+        <label class="field-label">Body Content (Use {{1}}, {{2}} for variables)</label>
+        <textarea id="tmpl-input-body" class="styled-input" rows="3" placeholder="Hi {{1}}, your order #{{2}} is on its way!"></textarea>
+      </div>
+      <div style="display: flex; justify-content: flex-end; gap: 8px;">
+        <button class="btn-secondary" onclick="closeModal('modal-template')">Cancel</button>
+        <button class="btn-primary" onclick="submitNewTemplate()">Submit to Meta</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Contact Modal -->
+  <div class="modal-overlay" id="modal-contact">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Add New Contact</h3>
+        <button class="modal-close-btn" onclick="closeModal('modal-contact')">×</button>
+      </div>
+      <div class="field-block">
+        <label class="field-label">Full Name</label>
+        <input type="text" id="contact-input-name" class="styled-input" placeholder="e.g. Elena Rostova">
+      </div>
+      <div class="field-block">
+        <label class="field-label">WhatsApp Number (E.164 format)</label>
+        <input type="text" id="contact-input-phone" class="styled-input" placeholder="e.g. +15559821477">
+      </div>
+      <div class="field-block">
+        <label class="field-label">Segment Tag</label>
+        <select id="contact-input-tag" class="styled-input">
+          <option value="VIP">VIP</option>
+          <option value="Enterprise">Enterprise</option>
+          <option value="Lead">Lead</option>
+          <option value="Support">Support</option>
+        </select>
+      </div>
+      <div style="display: flex; justify-content: flex-end; gap: 8px;">
+        <button class="btn-secondary" onclick="closeModal('modal-contact')">Cancel</button>
+        <button class="btn-primary" onclick="submitNewContact()">Save Contact</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add FAQ Modal -->
+  <div class="modal-overlay" id="modal-faq">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Add Knowledge Base FAQ</h3>
+        <button class="modal-close-btn" onclick="closeModal('modal-faq')">×</button>
+      </div>
+      <div class="field-block">
+        <label class="field-label">Question</label>
+        <input type="text" id="faq-input-q" class="styled-input" placeholder="e.g. What is the SLA response time?">
+      </div>
+      <div class="field-block">
+        <label class="field-label">Automated Answer</label>
+        <textarea id="faq-input-a" class="styled-input" rows="3" placeholder="Detailed answer..."></textarea>
+      </div>
+      <div style="display: flex; justify-content: flex-end; gap: 8px;">
+        <button class="btn-secondary" onclick="closeModal('modal-faq')">Cancel</button>
+        <button class="btn-primary" onclick="submitNewFaq()">Save FAQ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Element -->
+  <div id="toast">Notification</div>
+
+  <script src="/app.js?v=3.2"></script>
+</body>
+</html>

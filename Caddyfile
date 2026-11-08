@@ -1,0 +1,9 @@
+# Replace with your domain name (pointed to your Oracle Cloud Instance Public IP)
+# e.g.: whatsapp.yourdomain.com
+{$DOMAIN_NAME:localhost} {
+    # Reverse proxy incoming requests to the Node.js WhatsApp bot container
+    reverse_proxy whatsapp-bot:3000
+
+    # Compression & security headers
+    encode gzip zstd
+}
