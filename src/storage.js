@@ -220,13 +220,34 @@ function persist() {
   clearTimeout(saveTimeout);
   saveTimeout = setTimeout(() => {
     try {
-      const dbTmp = `${DB_FILE}.tmp`;
-      fs.writeFileSync(dbTmp, JSON.stringify(state, null, 2), 'utf-8');
-      fs.renameSync(dbTmp, DB_FILE);
+      const dbContent = JSON.stringify(state, null, 2);
+      const settingsContent = JSON.stringify(settings, null, 2);
 
-      const settingsTmp = `${SETTINGS_FILE}.tmp`;
-      fs.writeFileSync(settingsTmp, JSON.stringify(settings, null, 2), 'utf-8');
-      fs.renameSync(settingsTmp, SETTINGS_FILE);
+      try {
+        const dbTmp = `${DB_FILE}.tmp`;
+        fs.writeFileSync(dbTmp, dbContent, 'utf-8');
+        try {
+          fs.renameSync(dbTmp, DB_FILE);
+        } catch {
+          fs.copyFileSync(dbTmp, DB_FILE);
+          try { fs.unlinkSync(dbTmp); } catch {}
+        }
+      } catch {
+        fs.writeFileSync(DB_FILE, dbContent, 'utf-8');
+      }
+
+      try {
+        const settingsTmp = `${SETTINGS_FILE}.tmp`;
+        fs.writeFileSync(settingsTmp, settingsContent, 'utf-8');
+        try {
+          fs.renameSync(settingsTmp, SETTINGS_FILE);
+        } catch {
+          fs.copyFileSync(settingsTmp, SETTINGS_FILE);
+          try { fs.unlinkSync(settingsTmp); } catch {}
+        }
+      } catch {
+        fs.writeFileSync(SETTINGS_FILE, settingsContent, 'utf-8');
+      }
     } catch (e) {
       console.error('Failed to persist database:', e.message);
     }
@@ -378,6 +399,24 @@ export const storage = {
     return null;
   },
 
+  clearConversationMessages(phone) {
+    if (!state.conversations || !state.conversations[phone]) return false;
+    state.conversations[phone].messages = [];
+    state.conversations[phone].lastMessage = 'Chat history cleared';
+    state.conversations[phone].unread = 0;
+    persist();
+    broadcastEvent('conversation_updated', state.conversations[phone]);
+    return true;
+  },
+
+  deleteConversation(phone) {
+    if (!state.conversations || !state.conversations[phone]) return false;
+    delete state.conversations[phone];
+    persist();
+    broadcastEvent('conversation_deleted', { phone });
+    return true;
+  },
+
   getTemplates() {
     return state.templates || defaultTemplates;
   },
@@ -430,6 +469,18 @@ export const storage = {
 
   addContact(contact) {
     if (!state.contacts) state.contacts = [];
+    const existingIndex = state.contacts.findIndex(c => c.phone === contact.phone);
+    if (existingIndex !== -1) {
+      state.contacts[existingIndex] = {
+        ...state.contacts[existingIndex],
+        ...contact,
+        lastActive: Date.now()
+      };
+      persist();
+      broadcastEvent('contacts_updated', state.contacts);
+      return state.contacts[existingIndex];
+    }
+
     const newContact = {
       phone: contact.phone,
       name: contact.name || 'Client',
@@ -457,6 +508,18 @@ export const storage = {
     return null;
   },
 
+  deleteContact(phone) {
+    if (!state.contacts) return false;
+    const initialLen = state.contacts.length;
+    state.contacts = state.contacts.filter(c => c.phone !== phone);
+    if (state.contacts.length !== initialLen) {
+      persist();
+      broadcastEvent('contacts_updated', state.contacts);
+      return true;
+    }
+    return false;
+  },
+
   getTeam() {
     return state.team || defaultTeam;
   },
@@ -474,6 +537,18 @@ export const storage = {
     persist();
     broadcastEvent('team_updated', state.team);
     return newMember;
+  },
+
+  deleteTeamMember(id) {
+    if (!state.team) return false;
+    const initialLen = state.team.length;
+    state.team = state.team.filter(m => m.id !== id && m.email !== id);
+    if (state.team.length !== initialLen) {
+      persist();
+      broadcastEvent('team_updated', state.team);
+      return true;
+    }
+    return false;
   },
 
   logWebhookCall(entry) {

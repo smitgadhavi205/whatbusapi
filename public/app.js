@@ -519,15 +519,56 @@ function copyClientInfo() {
   }
 }
 
+function setSimTargetName(name) {
+  simName = name.trim() || 'Alex Client';
+  const barTitle = document.getElementById('sim-bar-title');
+  if (barTitle && currentSettings.businessName) {
+    barTitle.textContent = currentSettings.businessName;
+  }
+}
+
+function setSimTargetPhone(phone) {
+  simPhone = phone.trim() || '+15550192834';
+}
+
 function testInSimulatorActive() {
   if (!activePhone) return;
-  switchTab('view-simulator');
-  const simPhone = document.getElementById('sim-phone-input');
-  if (simPhone) simPhone.value = activePhone;
   const conv = conversations.find(c => c.phone === activePhone);
-  const simName = document.getElementById('sim-name-input');
-  if (simName && conv && conv.name) simName.value = conv.name;
-  showToast(`Loaded ${activePhone} into Live Simulator!`);
+  simPhone = activePhone;
+  simName = (conv && conv.name) ? conv.name : 'Customer';
+
+  const simPhoneEl = document.getElementById('sim-target-phone');
+  if (simPhoneEl) simPhoneEl.value = simPhone;
+  const simNameEl = document.getElementById('sim-target-name');
+  if (simNameEl) simNameEl.value = simName;
+
+  switchTab('view-simulator');
+
+  // Load existing messages into the phone device mockup
+  const stream = document.getElementById('sim-chat-stream');
+  if (stream) {
+    stream.innerHTML = `
+      <div class="chat-date-pill">TODAY</div>
+      <div class="chat-encryption-notice">
+        🔒 Messages are end-to-end encrypted with Meta WhatsApp Business Cloud API.
+      </div>
+    `;
+    if (conv && Array.isArray(conv.messages) && conv.messages.length > 0) {
+      conv.messages.forEach(appendSimMsg);
+    } else {
+      appendSimMsg({
+        from: 'bot',
+        text: `Hello ${simName}! 👋 Welcome to our 24/7 WhatsApp Assistant.\n\nHow can we help your business today?`,
+        buttons: [
+          { id: 'btn_services', title: '💼 Services' },
+          { id: 'btn_hours', title: '🕒 Working Hours' },
+          { id: 'btn_human', title: '🙋‍♂️ Talk to Human' }
+        ],
+        timestamp: Date.now()
+      });
+    }
+  }
+  showToast(`Loaded ${simName} (${simPhone}) into Live Simulator!`);
 }
 
 function removeTag(btn, tagName) {
@@ -543,7 +584,7 @@ function addCustomerTagPrompt() {
   const container = document.getElementById('drawer-tags-container');
   const span = document.createElement('span');
   span.className = 'tag-badge tag-engine';
-  span.textContent = tag;
+  span.innerHTML = `${escapeHtml(tag)} <button class="tag-remove-x" onclick="removeTag(this, '${escapeHtml(tag)}')">×</button>`;
   container.insertBefore(span, container.lastElementChild);
   showToast(`Tag "${tag}" added`);
 }
@@ -554,14 +595,23 @@ function sendTemplateToActiveClient() {
   showToast('Select a template to send to active client');
 }
 
-function clearActiveChatHistory() {
+async function clearActiveChatHistory() {
   if (!activePhone) return;
-  if (!confirm('Clear local message history for this contact?')) return;
-  const conv = conversations.find(c => c.phone === activePhone);
-  if (conv) {
-    conv.messages = [];
-    selectContact(activePhone);
-    showToast('Chat history cleared');
+  if (!confirm('Clear message history for this contact?')) return;
+  try {
+    const res = await fetch(`/api/conversations/${encodeURIComponent(activePhone)}/messages`, { method: 'DELETE' });
+    if (res.ok) {
+      const conv = conversations.find(c => c.phone === activePhone);
+      if (conv) {
+        conv.messages = [];
+        selectContact(activePhone);
+      }
+      showToast('Chat history cleared from database');
+    } else {
+      showToast('Failed to clear history', true);
+    }
+  } catch (err) {
+    showToast('Failed to clear history', true);
   }
 }
 
@@ -868,13 +918,21 @@ function renderFaqs() {
   container.innerHTML = '';
   const faqs = currentSettings.faqs || [];
 
+  if (faqs.length === 0) {
+    container.innerHTML = `<div style="color: var(--text-muted); font-size: 0.82rem; padding: 12px; text-align: center;">No FAQs configured yet. Click "+ Add FAQ Question" to add automated answers.</div>`;
+    return;
+  }
+
   faqs.forEach((faq, idx) => {
     const item = document.createElement('div');
     item.className = 'accordion-faq-item';
     item.innerHTML = `
       <div class="accordion-faq-header" onclick="toggleFaq(${idx})">
-        <span>❓ ${escapeHtml(faq.question)}</span>
-        <span id="faq-icon-${idx}">+</span>
+        <span style="font-weight: 600;">❓ ${escapeHtml(faq.question)}</span>
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <button class="btn-icon-subtle" onclick="deleteFaq(${idx}, event)" title="Delete FAQ" style="color: #EF4444; background: none; border: none; cursor: pointer; padding: 2px 6px; font-size: 0.85rem; border-radius: 4px;">🗑️</button>
+          <span id="faq-icon-${idx}" style="font-weight: 700; font-size: 1.1rem; color: var(--text-muted);">+</span>
+        </div>
       </div>
       <div class="accordion-faq-body" id="faq-body-${idx}" style="display: none;">
         ${escapeHtml(faq.answer)}
@@ -882,6 +940,26 @@ function renderFaqs() {
     `;
     container.appendChild(item);
   });
+}
+
+async function deleteFaq(idx, event) {
+  if (event) event.stopPropagation();
+  const faqs = currentSettings.faqs || [];
+  if (idx < 0 || idx >= faqs.length) return;
+  if (!confirm(`Delete FAQ: "${faqs[idx].question}"?`)) return;
+
+  faqs.splice(idx, 1);
+  try {
+    await fetch('/api/settings', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ faqs })
+    });
+    showToast('Knowledge Base FAQ removed');
+    renderFaqs();
+  } catch (err) {
+    showToast('Failed to delete FAQ', true);
+  }
 }
 
 function toggleFaq(idx) {
@@ -940,6 +1018,20 @@ function filterLogs(level, btn) {
   loadLogs();
 }
 
+function createLogElement(log) {
+  const entry = document.createElement('div');
+  entry.className = 'terminal-log-entry';
+
+  const typeColor = log.type === 'ERROR' ? '#EF4444' : (log.type === 'WARN' ? '#F59E0B' : 'var(--wa-green)');
+
+  entry.innerHTML = `
+    <span style="color: var(--text-muted); font-family: var(--font-mono);">[${log.time || 'now'}]</span>
+    <span style="color: ${typeColor}; font-weight: 700;">[${log.type}]</span>
+    <span style="color: var(--text-primary);">${escapeHtml(log.message)}</span>
+  `;
+  return entry;
+}
+
 function renderLogs(logs) {
   const box = document.getElementById('analytics-log-box');
   if (!box) return;
@@ -951,27 +1043,21 @@ function renderLogs(logs) {
   }
 
   if (filtered.length === 0) {
-    box.innerHTML = `<div style="color: var(--text-muted); font-size: 0.8rem;">No logs recorded for level [${currentLogFilter}].</div>`;
+    box.innerHTML = `<div style="color: var(--text-muted); font-size: 0.8rem; padding: 12px;">No logs recorded for level [${currentLogFilter}].</div>`;
     return;
   }
 
-  filtered.forEach(appendLogEntry);
+  // Appending in order preserves newest-first ordering from backend storage
+  filtered.forEach(log => {
+    box.appendChild(createLogElement(log));
+  });
 }
 
 function appendLogEntry(log) {
   const box = document.getElementById('analytics-log-box');
   if (!box) return;
-  const entry = document.createElement('div');
-  entry.className = 'terminal-log-entry';
-
-  const typeColor = log.type === 'ERROR' ? '#EF4444' : (log.type === 'WARN' ? '#F59E0B' : 'var(--wa-green)');
-
-  entry.innerHTML = `
-    <span style="color: var(--text-muted);">[${log.time || 'now'}]</span>
-    <span style="color: ${typeColor}; font-weight: 700;">[${log.type}]</span>
-    <span style="color: var(--text-primary);">${escapeHtml(log.message)}</span>
-  `;
-  box.prepend(entry);
+  if (currentLogFilter !== 'ALL' && log.type !== currentLogFilter) return;
+  box.prepend(createLogElement(log));
 }
 
 // =============================================================
@@ -1252,6 +1338,11 @@ function renderContactsTable() {
   if (!tbody) return;
   tbody.innerHTML = '';
 
+  if (currentContacts.length === 0) {
+    tbody.innerHTML = `<tr><td colspan="7" style="text-align: center; color: var(--text-muted); padding: 24px;">No CRM contacts found. Click "+ Add New Contact" to register contacts.</td></tr>`;
+    return;
+  }
+
   currentContacts.forEach(c => {
     const tr = document.createElement('tr');
     tr.innerHTML = `
@@ -1262,13 +1353,33 @@ function renderContactsTable() {
       <td>${escapeHtml(c.assignedAgent || 'Smit Gadhavi')}</td>
       <td>${c.totalMessages || 1}</td>
       <td>
-        <button class="btn-outline-small" onclick="messageContactDirectly('${escapeHtml(c.phone)}')">
-          💬 Message
-        </button>
+        <div style="display: flex; align-items: center; gap: 6px;">
+          <button class="btn-outline-small" onclick="messageContactDirectly('${escapeHtml(c.phone)}')" title="Open in Client Inbox">
+            💬 Message
+          </button>
+          <button class="btn-outline-small" style="color: #EF4444; border-color: rgba(239, 68, 68, 0.3);" onclick="deleteContactRow('${escapeHtml(c.phone)}')" title="Delete contact">
+            🗑️
+          </button>
+        </div>
       </td>
     `;
     tbody.appendChild(tr);
   });
+}
+
+async function deleteContactRow(phone) {
+  if (!confirm(`Are you sure you want to delete contact ${phone}?`)) return;
+  try {
+    const res = await fetch(`/api/contacts/${encodeURIComponent(phone)}`, { method: 'DELETE' });
+    if (res.ok) {
+      showToast('Contact removed');
+      loadContacts();
+    } else {
+      showToast('Failed to delete contact', true);
+    }
+  } catch (err) {
+    showToast('Failed to delete contact', true);
+  }
 }
 
 function openAddContactModal() {
@@ -1337,25 +1448,7 @@ async function loadWebhookLogs() {
   }
 }
 
-function renderWebhookLogs() {
-  const container = document.getElementById('webhook-logs-list');
-  if (!container) return;
-  container.innerHTML = '';
-
-  if (currentWebhookLogs.length === 0) {
-    container.innerHTML = `<div style="color: var(--text-muted); font-size: 0.8rem; padding: 20px; text-align: center;">No incoming webhook events yet.<br>Send a message in the Simulator or configure your live Meta webhook!</div>`;
-    return;
-  }
-
-  currentWebhookLogs.forEach(w => {
-    appendWebhookLogItem(w);
-  });
-}
-
-function appendWebhookLogItem(w) {
-  const container = document.getElementById('webhook-logs-list');
-  if (!container) return;
-
+function createWebhookLogItem(w) {
   const item = document.createElement('div');
   item.className = 'panel-card';
   item.style = 'padding: 14px 18px; margin-bottom: 8px;';
@@ -1369,12 +1462,33 @@ function appendWebhookLogItem(w) {
         <strong style="font-size: 0.88rem; color: var(--text-primary);">${escapeHtml(w.event || 'Meta Webhook Event')}</strong>
       </div>
       <div style="font-size: 0.74rem; color: var(--text-muted); font-family: var(--font-mono);">
-        ${w.time || new Date(w.timestamp).toLocaleTimeString()}
+        ${w.time || (w.timestamp ? new Date(w.timestamp).toLocaleTimeString() : 'Just now')}
       </div>
     </div>
     <div class="json-inspector-box" style="max-height: 140px; font-size: 0.74rem;">${escapeHtml(JSON.stringify(w.body || w.query || w, null, 2))}</div>
   `;
-  container.prepend(item);
+  return item;
+}
+
+function renderWebhookLogs() {
+  const container = document.getElementById('webhook-logs-list');
+  if (!container) return;
+  container.innerHTML = '';
+
+  if (currentWebhookLogs.length === 0) {
+    container.innerHTML = `<div style="color: var(--text-muted); font-size: 0.8rem; padding: 20px; text-align: center;">No incoming webhook events yet.<br>Send a message in the Simulator or configure your live Meta webhook!</div>`;
+    return;
+  }
+
+  currentWebhookLogs.forEach(w => {
+    container.appendChild(createWebhookLogItem(w));
+  });
+}
+
+function appendWebhookLogItem(w) {
+  const container = document.getElementById('webhook-logs-list');
+  if (!container) return;
+  container.prepend(createWebhookLogItem(w));
 }
 
 async function clearWebhookLogsHistory() {
@@ -1402,6 +1516,11 @@ function renderTeamTable() {
   if (!tbody) return;
   tbody.innerHTML = '';
 
+  if (currentTeam.length === 0) {
+    tbody.innerHTML = `<tr><td colspan="6" style="text-align: center; color: var(--text-muted); padding: 24px;">No team members registered. Click "+ Add Team Member" to invite staff.</td></tr>`;
+    return;
+  }
+
   currentTeam.forEach(m => {
     const tr = document.createElement('tr');
     tr.innerHTML = `
@@ -1415,9 +1534,29 @@ function renderTeamTable() {
       <td><span class="tag-badge tag-engine">${escapeHtml(m.role)}</span></td>
       <td><span class="status-pill-active">${escapeHtml(m.status || 'Online')}</span></td>
       <td><strong>${m.chats || 0}</strong> active chats</td>
+      <td>
+        <button class="btn-outline-small" style="color: #EF4444; border-color: rgba(239, 68, 68, 0.3);" onclick="deleteTeamRow('${escapeHtml(m.id)}')" title="Remove member">
+          🗑️ Remove
+        </button>
+      </td>
     `;
     tbody.appendChild(tr);
   });
+}
+
+async function deleteTeamRow(id) {
+  if (!confirm('Are you sure you want to remove this team member?')) return;
+  try {
+    const res = await fetch(`/api/team/${encodeURIComponent(id)}`, { method: 'DELETE' });
+    if (res.ok) {
+      showToast('Team member removed');
+      loadTeam();
+    } else {
+      showToast('Failed to remove team member', true);
+    }
+  } catch (err) {
+    showToast('Failed to remove team member', true);
+  }
 }
 
 function openAddTeamModal() {

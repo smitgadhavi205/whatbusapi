@@ -252,6 +252,22 @@ app.post('/api/conversations/:phone/details', (req, res) => {
   res.json({ ok: true, conversation: updated });
 });
 
+app.delete('/api/conversations/:phone/messages', (req, res) => {
+  const phone = sanitizePhone(req.params.phone);
+  if (!phone) return res.status(400).json({ error: 'Invalid phone format' });
+  const cleared = storage.clearConversationMessages(phone);
+  if (!cleared) return res.status(404).json({ error: 'Conversation not found' });
+  res.json({ ok: true, message: 'Message history cleared' });
+});
+
+app.delete('/api/conversations/:phone', (req, res) => {
+  const phone = sanitizePhone(req.params.phone);
+  if (!phone) return res.status(400).json({ error: 'Invalid phone format' });
+  const deleted = storage.deleteConversation(phone);
+  if (!deleted) return res.status(404).json({ error: 'Conversation not found' });
+  res.json({ ok: true, message: 'Conversation deleted' });
+});
+
 // -------------------------------------------------------------
 // Templates, Campaigns, Contacts, Team & Webhook Logs APIs
 // -------------------------------------------------------------
@@ -329,6 +345,14 @@ app.put('/api/contacts/:phone', (req, res) => {
   res.json({ ok: true, contact: updated });
 });
 
+app.delete('/api/contacts/:phone', (req, res) => {
+  const phone = sanitizePhone(req.params.phone);
+  if (!phone) return res.status(400).json({ error: 'Invalid phone format' });
+  const deleted = storage.deleteContact(phone);
+  if (!deleted) return res.status(404).json({ error: 'Contact not found' });
+  res.json({ ok: true });
+});
+
 app.get('/api/team', (req, res) => {
   res.json(storage.getTeam());
 });
@@ -343,6 +367,13 @@ app.post('/api/team', (req, res) => {
     role: ['Admin', 'Support Agent', 'Manager'].includes(role) ? role : 'Support Agent'
   });
   res.json({ ok: true, member: created });
+});
+
+app.delete('/api/team/:id', (req, res) => {
+  const id = String(req.params.id).slice(0, 100);
+  const deleted = storage.deleteTeamMember(id);
+  if (!deleted) return res.status(404).json({ error: 'Team member not found' });
+  res.json({ ok: true });
 });
 
 app.get('/api/webhook-logs', (req, res) => {

@@ -748,6 +748,30 @@
         <!-- Right: Simulator Sandbox Controls & Live API Inspector -->
         <div class="sim-controls-panel">
           
+          <!-- Simulated Client Profile Card -->
+          <div class="panel-card" style="margin-bottom: 16px;">
+            <div class="panel-header" style="margin-bottom: 12px;">
+              <div class="panel-title-group">
+                <div class="panel-icon-badge">📱</div>
+                <div class="panel-title-text">
+                  <h3>Simulated Client Profile</h3>
+                  <p>Configure which WhatsApp customer identity you are testing:</p>
+                </div>
+              </div>
+              <span class="status-pill-active">Active Client</span>
+            </div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+              <div>
+                <label style="font-size: 0.74rem; color: var(--text-muted); display: block; margin-bottom: 4px; font-weight: 600;">Client Name</label>
+                <input type="text" id="sim-target-name" class="styled-input" value="Alex Client" oninput="setSimTargetName(this.value)" placeholder="e.g. Alex Client">
+              </div>
+              <div>
+                <label style="font-size: 0.74rem; color: var(--text-muted); display: block; margin-bottom: 4px; font-weight: 600;">WhatsApp Phone Number</label>
+                <input type="text" id="sim-target-phone" class="styled-input" value="+15550192834" oninput="setSimTargetPhone(this.value)" placeholder="+15550192834" style="font-family: var(--font-mono);">
+              </div>
+            </div>
+          </div>
+
           <div class="panel-card">
             <div class="panel-header">
               <div class="panel-title-group">
@@ -1388,6 +1412,7 @@
                   <th>System Role</th>
                   <th>Status</th>
                   <th>Assigned Chats</th>
+                  <th style="text-align: right;">Actions</th>
                 </tr>
               </thead>
               <tbody id="team-table-body">

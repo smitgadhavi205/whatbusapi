@@ -112,6 +112,35 @@ export async function handleTextQuery(phone, name, text) {
     return;
   }
 
+  // Numeric menu selections (1, 2, 3, 4)
+  if (['1', '1.', '#1'].includes(lower)) {
+    await handleSelection(phone, name, 'btn_services');
+    return;
+  }
+  if (['2', '2.', '#2'].includes(lower)) {
+    await handleSelection(phone, name, 'btn_hours');
+    return;
+  }
+  if (['3', '3.', '#3'].includes(lower)) {
+    await handleSelection(phone, name, 'btn_human');
+    return;
+  }
+  if (['4', '4.', '#4'].includes(lower)) {
+    await handleSelection(phone, name, 'list_pricing');
+    return;
+  }
+
+  // Check Knowledge Base FAQs
+  if (Array.isArray(settings.faqs)) {
+    for (const faq of settings.faqs) {
+      const qLower = (faq.question || '').toLowerCase().trim();
+      if (qLower && (lower.includes(qLower) || qLower.includes(lower))) {
+        await sendTextMessage(phone, `*FAQ: ${faq.question}*\n\n${faq.answer}`, 'bot', name);
+        return;
+      }
+    }
+  }
+
   // Check custom user-defined keywords from dashboard
   if (Array.isArray(settings.customKeywords)) {
     for (const item of settings.customKeywords) {
