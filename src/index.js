@@ -341,7 +341,14 @@ app.post('/api/contacts', (req, res) => {
 app.put('/api/contacts/:phone', (req, res) => {
   const phone = sanitizePhone(req.params.phone);
   if (!phone) return res.status(400).json({ error: 'Invalid phone format' });
-  const updated = storage.updateContact(phone, req.body);
+  const { name, email, tag, notes } = req.body || {};
+  const updates = {};
+  if (typeof name === 'string') updates.name = name.slice(0, 100);
+  if (typeof email === 'string') updates.email = email.slice(0, 150);
+  if (typeof tag === 'string') updates.tag = tag.slice(0, 50);
+  if (typeof notes === 'string') updates.notes = notes.slice(0, 2000);
+  const updated = storage.updateContact(phone, updates);
+  if (!updated) return res.status(404).json({ error: 'Contact not found' });
   res.json({ ok: true, contact: updated });
 });
 
@@ -462,7 +469,7 @@ app.get('/webhook', (req, res) => {
   if (mode && token) {
     if (isVerified) {
       storage.logEvent('SUCCESS', 'Meta Webhook verification handshake successful!');
-      return res.status(200).send(challenge);
+      return res.type('text/plain').status(200).send(String(challenge));
     } else {
       storage.logEvent('ERROR', 'Meta Webhook verification failed: Token mismatch.');
       return res.sendStatus(403);

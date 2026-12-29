@@ -17,12 +17,12 @@
   --border-hover: #2C3C52;
   --border-focus: #25D366;
   
-  --wa-green: #25D366;
-  --wa-green-hover: #20BD5A;
-  --wa-green-dim: rgba(37, 211, 102, 0.12);
-  --wa-teal: #00BFA5;
-  --wa-teal-dim: rgba(0, 191, 165, 0.12);
-  --wa-dark-green: #005C4B;
+  --wa-green: #4ADE80;
+  --wa-green-hover: #86EFAC;
+  --wa-green-dim: rgba(74, 222, 128, 0.14);
+  --wa-teal: #2DD4BF;
+  --wa-teal-dim: rgba(45, 212, 191, 0.14);
+  --wa-dark-green: #16A34A;
   
   --text-primary: #FFFFFF;
   --text-secondary: #94A3B8;
@@ -96,8 +96,8 @@ body.light-theme,
   --border-hover: #CBD5E1;
   --border-focus: #00A884;
   
-  --wa-green: #00A884;
-  --wa-green-hover: #009071;
+  --wa-green: #34D399;
+  --wa-green-hover: #6EE7B7;
   --wa-green-dim: rgba(0, 168, 132, 0.12);
   --wa-teal: #00A884;
   --wa-teal-dim: rgba(0, 168, 132, 0.12);
@@ -2388,5 +2388,74 @@ body {
   }
   .sim-grid-layout {
     grid-template-columns: 1fr;
+  }
+}
+
+
+/* =============================================================
+   CLASSIC, SMOOTH & FAST UI REFINEMENTS
+   ============================================================= */
+:root {
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  --shadow-card: 0 2px 10px -2px rgba(0, 0, 0, 0.32), 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+:root.light-theme,
+html.light-theme,
+body.light-theme,
+[data-theme="light"] {
+  --shadow-card: 0 1px 4px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+/* Disable all animations and transitions for instant tab switching */
+*, *::before, *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+.card:hover,
+.metric-card:hover {
+  border-color: var(--border-hover);
+}
+
+.btn:active,
+.btn-primary:active,
+.btn-secondary:active,
+.quick-reply-btn:active {
+  transform: scale(0.98);
+}
+
+/* Classic crisp scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.25);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.45);
+}
+
+/* Faster rendering for long chat/log lists */
+.conv-item,
+.wa-bubble,
+.log-entry {
+  contain: layout style;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
